@@ -85,6 +85,9 @@
   }
   gsap.registerPlugin(ScrollTrigger);
   gsap.defaults({ ease: "expo.out", duration: 1 });
+  /* téléphone : mouvements plus courts et plus légers (60 images/s sur un téléphone moyen) */
+  const tel = matchMedia("(max-width: 980px)").matches;
+  const D = tel ? 0.7 : 1, Y = tel ? 16 : 30;
 
   /* Entrée du héros : une seule séquence orchestrée */
   const h = $(".heros");
@@ -94,7 +97,8 @@
       .from($$("[data-entre]", h), { y: 22, autoAlpha: 0, duration: 0.9, stagger: 0.07 }, "-=0.75")
       /* les boutons ne sont jamais masqués ni retardés : léger glissement seulement, déjà visibles */
       .from($$(".actions .bt", h), { y: 10, duration: 0.6, stagger: 0.05, clearProps: "transform" }, 0.1)
-      .from($$("[data-media]", h), { clipPath: "inset(100% 0% 0% 0%)", duration: 1.3, ease: "expo.inOut" }, 0)
+      /* média : glisse et apparaît (transform + opacité, aucun repeint) */
+      .from($$("[data-media]", h), { y: tel ? 24 : 48, autoAlpha: 0, duration: 1.1 * D, ease: "expo.out" }, 0.05)
       .from($$("[data-carte]", h), { y: 40, autoAlpha: 0, rotate: 0, duration: 1 }, "-=0.6")
       .from($$(".rail li", h), { "--s": 0, duration: 0.7, stagger: 0.12, ease: "power3.inOut" }, "-=0.6");
   }
@@ -105,10 +109,11 @@
   $$("[data-rev]").forEach(el => { if (el.matches(".bt, .actions") || el.querySelector(".bt-acc, .bt-encre, [data-wa]")) el.removeAttribute("data-rev"); });
   ScrollTrigger.batch("[data-rev]", {
     start: "top 88%", once: true,
-    onEnter: els => gsap.fromTo(els, { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.08, overwrite: true })
+    onEnter: els => gsap.fromTo(els, { y: Y, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9 * D, stagger: tel ? 0.05 : 0.08, overwrite: true, clearProps: "transform" })
   });
   /* Photos : dévoilées de bas en haut */
-  $$("[data-clip]").forEach(el => gsap.fromTo(el, { clipPath: "inset(18% 0% 0% 0%)", scale: 1.06 }, { clipPath: "inset(0% 0% 0% 0%)", scale: 1, duration: 1.3, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 85%", once: true } }));
+  /* (avant : clip-path animé = repeint à chaque image ; maintenant transform + opacité, par lots) */
+  /* Photos : fixes, sans zoom ni dévoilement (Mathys, 15/12 ~16 h 25 : « retire les animations […] avec les photos qui zooment ») */
   /* Titres de section : lignes qui montent */
   $$("[data-titre]").forEach(t => gsap.from(t.querySelectorAll(".l > span"), { yPercent: 105, duration: 1, stagger: 0.08, scrollTrigger: { trigger: t, start: "top 86%", once: true } }));
   /* Compteurs */
@@ -121,8 +126,8 @@
   $$("[data-tel]").forEach(t => {
     const lignes = t.querySelectorAll(".ex"), barre = t.querySelector(".prog i");
     const tl = gsap.timeline({ scrollTrigger: { trigger: t, start: "top 75%", once: true } });
-    tl.from(t, { y: 60, rotate: -2, autoAlpha: 0, duration: 1.2 })
-      .from(lignes, { x: 24, autoAlpha: 0, stagger: 0.09, duration: 0.7 }, "-=0.7")
+    tl.from(t, { y: tel ? 30 : 60, autoAlpha: 0, duration: 1.2 * D })
+      .from(lignes, { x: tel ? 12 : 24, autoAlpha: 0, stagger: 0.09, duration: 0.7 * D }, "-=0.7")
     t.querySelectorAll(".ex[data-fait]").forEach((e, i) => tl.call(() => e.classList.add("fait"), null, i ? "+=0.35" : "-=0.1"));
     tl.from(barre,{ scaleX: 0, transformOrigin: "left", duration: 1.2, ease: "power3.inOut" }, "<");
   });
@@ -134,11 +139,12 @@
     if (ap) {
       const xT = gsap.quickTo(ap, "x", { duration: 0.5, ease: "power3" }), yT = gsap.quickTo(ap, "y", { duration: 0.5, ease: "power3" });
       $$(".offres a").forEach(a => {
-        a.addEventListener("pointerenter", () => { ap.querySelector("img").src = a.dataset.img; gsap.to(ap, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "power3.out" }); });
-        a.addEventListener("pointerleave", () => gsap.to(ap, { autoAlpha: 0, scale: 0.92, duration: 0.25, ease: "power2.out" }));
+        a.addEventListener("pointerenter", () => { ap.querySelector("img").src = a.dataset.img; gsap.to(ap, { autoAlpha: 1, duration: 0.2, ease: "power2.out" }); });
+        a.addEventListener("pointerleave", () => gsap.to(ap, { autoAlpha: 0, duration: 0.15, ease: "power2.out" }));
         a.addEventListener("pointermove", e => { xT(e.clientX + 90); yT(e.clientY - 150); });
       });
     }
   });
-  addEventListener("load", () => ScrollTrigger.refresh());
+  /* recalcul une seule fois, quand polices et images sont là */
+  addEventListener("load", () => document.fonts.ready.then(() => ScrollTrigger.refresh()));
 })();
