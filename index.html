@@ -58,7 +58,7 @@ html[data-da=bordeaux]{
   --titre:"Saira Extra Condensed",system-ui,sans-serif; --t-maj:uppercase; --t-poids:800; --t-track:-.005em; --t-lh:.92;
   --h1:clamp(60px,8vw,118px); --h2:clamp(44px,5vw,74px); --h3:40px;
 }
-html[data-da=bordeaux] .av.grand blockquote{text-transform:uppercase;line-height:1.02}
+html[data-da=bordeaux] .av.grand blockquote{text-transform:none;font-weight:600;font-size:clamp(30px,2.9vw,44px);line-height:1.12;letter-spacing:0}
 /* A · la salle : graphite et vert des portiques NCIS */
 html[data-da=ncis]{
   --s-fond:#0F1110; --s-fond-2:#161917; --s-trait:#2B302C; --s-texte:#EEF0EA; --s-doux:#C4CAC0;
@@ -246,7 +246,7 @@ td .non{color:#A3A09A}
 .coach .w{display:grid;grid-template-columns:.78fr 1.22fr;gap:72px;align-items:start}
 .video{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:720/930;background:var(--s-fond-2);box-shadow:0 24px 50px -22px rgba(18,18,20,.5)}
 .video video,.video img{width:100%;height:100%;object-fit:cover}
-.lire{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:12px;background:rgba(14,14,16,.86);color:#fff;border:0;border-radius:999px;padding:8px 18px 8px 8px;cursor:pointer;font:600 15px/1 var(--corps);transition:transform .16s var(--ease);text-align:left}
+.lire{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:12px;background:rgba(14,14,16,.86);color:#fff;border:0;border-radius:999px;padding:8px 18px 8px 8px;cursor:pointer;font:600 15px/1.25 var(--corps);transition:transform .16s var(--ease);text-align:left}
 .lire:active{transform:scale(.97)}
 .lire i{width:40px;height:40px;border-radius:50%;background:var(--acc);display:grid;place-items:center}
 html[data-da=ivoire] .lire i{background:#801C34}
@@ -440,7 +440,9 @@ html[data-da=ncis] .pied .marque em{color:inherit}
   .contact .w{padding-top:80px;padding-bottom:80px}
   form{padding:24px 18px}
   .pied .w{grid-template-columns:1fr;gap:28px}
-  .fixe{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+  .fixe{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;border-radius:999px;background:color-mix(in srgb,var(--s-fond) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(8,8,10,.3)}
+  .fixe .bt{box-shadow:none}
+  .fixe .bt-encre{background:var(--c-fond);color:var(--encre)}
   .fixe .bt{flex:1;padding:16px 10px}
   .fixe .bt-encre{display:inline-flex}
   .fixe .bt-wa{width:auto;height:auto;border-radius:999px;padding:16px 10px}
@@ -477,7 +479,7 @@ html[data-da=ncis] .pied .marque em{color:inherit}
       <a class="bt bt-acc" href="#offres">Découvrir les accompagnements</a>
       <a class="bt bt-ligne" href="https://wa.me/?text=Salut%20Adrien%2C%20je%20viens%20de%20ton%20site." data-wa><svg><use href="#i-wa"/></svg>M'écrire sur WhatsApp</a>
     </div>
-    <p class="echelle"><span>En salle <b>dès 160 €</b></span><span>Programme sur mesure <b>60 €</b></span><span>En autonomie <b>dès 30 €</b></span><span>par 4 semaines, sans engagement</span></p>
+    <p class="echelle"><span>En salle <b>dès 160 €</b></span><span>Programme sur mesure <b>60 €</b></span><span>En autonomie <b>dès 30 €</b></span><span>tarifs par 4 semaines</span></p>
   </div>
   <figure class="portrait">
     <video id="boucle" src="assets/heros-coaching.mp4" poster="assets/heros-coaching-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Adrien en séance avec ses clients à NCIS Fitness : câble, bilan, rameur" width="720" height="920"></video>
@@ -630,7 +632,7 @@ html[data-da=ncis] .pied .marque em{color:inherit}
       <figcaption class="qui"><span><b>Thomas</b>, prise de masse avec Adrien</span><span class="res">+12 kg en 5 mois</span></figcaption>
     </figure>
     <figure class="av">
-      <blockquote>« Juste pour te remercier car je suis sûre que si j'ai su faire l'hyrox hier, c'est grâce à tes séances ! Les jambes sont restées fortes avec ton programme. »</blockquote>
+      <blockquote>« Juste pour te remercier car je suis sûre que si j'ai su faire l'hyrox hier, c'est grâce à tes séances ! […] les jambes sont restées fortes avec ton programme. »</blockquote>
       <figcaption class="qui"><span><b>Une cliente</b>, suivie en salle</span><span class="res">Le lendemain de sa course</span></figcaption>
     </figure>
   </div>
@@ -648,8 +650,8 @@ html[data-da=ncis] .pied .marque em{color:inherit}
   </div>
   <div class="infos">
     <div><h3>Adresse</h3><p>NCIS Fitness<br>Espace Européen d'Entreprises 17a<br>6560 Erquelinnes</p><p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=NCIS+Fitness+Erquelinnes">Itinéraire Google Maps</a></p></div>
-    <div><h3>Séances avec Adrien</h3><p>Sur rendez-vous, en semaine et le samedi.<br>Le samedi, il donne aussi les cours HYROX de la salle : 9 h débutants, 13 h avancés.</p></div>
-    <div><h3>Pour venir</h3><p>5 minutes de Jeumont, 20 minutes de Maubeuge, 25 minutes de Thuin et de Beaumont. Parking devant la salle.</p></div>
+    <div><h3>Séances avec Adrien</h3><p>Sur rendez-vous, environ une heure chacune.<br>Le samedi, il donne aussi les cours HYROX de la salle : 9 h débutants, 13 h avancés.</p></div>
+    <div><h3>Avant ta première séance</h3><p>Bilan de forme et Body Scan avec Adrien. Tu règles ensuite sur place, pour 4 semaines : aucun paiement en ligne.</p></div>
   </div>
 </div></section>
 
@@ -665,7 +667,7 @@ html[data-da=ncis] .pied .marque em{color:inherit}
     </ol>
     <div class="wa">
       <a class="bt bt-ligne" href="https://wa.me/?text=Salut%20Adrien%2C%20j%27ai%20une%20question." data-wa><svg><use href="#i-wa"/></svg>Je préfère écrire sur WhatsApp</a>
-      <small>Adrien répond lui-même, en général dans la journée.</small>
+      <small>Adrien te répond personnellement, rapidement.</small>
     </div>
   </div>
   <form id="form-bilan" novalidate>
@@ -697,7 +699,7 @@ html[data-da=ncis] .pied .marque em{color:inherit}
     <details><summary>Comment renouveler mon programme ?<i><svg><use href="#i-plus"/></svg></i></summary><p>Depuis ton <a href="https://adriencoaching.com/espace-client">espace client</a>, avec le bouton « Renouveler mon programme ». Rien n'est jamais renouvelé automatiquement, et si tu renouvelles avant la fin, les nouvelles semaines s'ajoutent à la suite.</p></details>
     <details><summary>Comment je paie le coaching en salle ?<i><svg><use href="#i-plus"/></svg></i></summary><p>Aucun paiement en ligne : tu règles après le bilan, sur place, pour 4 semaines.</p></details>
     <details><summary>Je peux venir à deux ?<i><svg><use href="#i-plus"/></svg></i></summary><p>Oui, Adrien coache aussi en duo : entre amis, en couple ou en famille. Écris-lui pour le tarif à deux.</p></details>
-    <details><summary>J'habite en France, à Jeumont ou Maubeuge. Je peux venir ?<i><svg><use href="#i-plus"/></svg></i></summary><p>Bien sûr. La salle est à 5 minutes de la frontière. Et à distance, le programme personnalisé se suit de partout.</p></details>
+    <details><summary>J'habite en France, à Jeumont ou Maubeuge. Je peux venir ?<i><svg><use href="#i-plus"/></svg></i></summary><p>Bien sûr : Erquelinnes est collée à la frontière. Et à distance, le programme personnalisé se suit de partout.</p></details>
   </div>
 </div></section>
 </main>
