@@ -29,7 +29,7 @@
    {"@type":"Offer","name":"Coaching en salle Recommandé, 4 semaines","price":"280","priceCurrency":"EUR"},
    {"@type":"Offer","name":"Coaching en salle Intensif, 4 semaines","price":"390","priceCurrency":"EUR"},
    {"@type":"Offer","name":"Programme personnalisé, 4 semaines","price":"60","priceCurrency":"EUR"},
-   {"@type":"Offer","name":"Programme en autonomie, 4 semaines","price":"30","priceCurrency":"EUR"}]},
+   {"@type":"Offer","name":"Programme en autonomie, 4 semaines (prix de lancement)","price":"15","priceCurrency":"EUR"}]},
  {"@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"Je n'ai jamais fait de HYROX. C'est pour moi ?","acceptedAnswer":{"@type":"Answer","text":"Oui. La plupart de mes athlètes HYROX partent de zéro. On commence par ton niveau du jour, et la course devient un objectif daté."}},
   {"@type":"Question","name":"Tu donnes des cours HYROX en groupe ?","acceptedAnswer":{"@type":"Answer","text":"Oui, tous les samedis à NCIS Fitness : débutants à 9 h, avancés à 13 h."}},
@@ -84,7 +84,7 @@ h2{font-weight:800;font-size:clamp(42px,5vw,72px);line-height:.95;letter-spacing
 
 /* héros */
 .heros{padding:64px 0 0;overflow:hidden}
-.heros .w{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:end}
+.heros .w{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:stretch}
 h1{font-weight:900;font-size:clamp(66px,8.4vw,126px);line-height:.9;letter-spacing:-.008em;padding-top:.06em}
 h1 .l{display:block}
 h1 .v{color:var(--vert)}
@@ -94,7 +94,8 @@ h1 .v{color:var(--vert)}
 .rassure{margin-top:20px;font-size:14.5px;color:var(--doux-n);display:flex;flex-wrap:wrap;gap:6px 18px}
 .rassure span{display:inline-flex;align-items:center;gap:8px}
 .rassure span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--vert)}
-.portrait{position:relative;border-radius:6px 6px 0 0;overflow:hidden;aspect-ratio:720/930;background:#1d211e}
+.portrait{position:relative;border-radius:6px 6px 0 0;overflow:hidden;min-height:540px;background:#1d211e}
+.portrait video,.portrait img{position:absolute;inset:0}
 .portrait img,.portrait video{width:100%;height:100%;object-fit:cover}
 .chrono{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(11,13,11,.9);border:1px solid #3A413C;border-radius:6px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .chrono b{font:600 32px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--vert);letter-spacing:-.02em}
@@ -112,7 +113,7 @@ h1 .v{color:var(--vert)}
 .course-tete{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:30px}
 .course-tete p{color:var(--doux-n);max-width:46ch;margin-top:14px}
 .cibles{display:flex;gap:4px;background:#0B0D0B;border:1px solid var(--trait-n);border-radius:999px;padding:5px}
-.cibles button{font:600 15px/1 var(--mono);color:var(--doux-n);background:none;border:0;border-radius:999px;padding:12px 17px;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.cibles button{font:600 15px/1 var(--mono);color:var(--doux-n);background:none;border:0;border-radius:999px;padding:14px 18px;min-height:44px;cursor:pointer;transition:background-color .2s ease,color .2s ease}
 .cibles button:hover{color:#fff}
 .cibles button[aria-pressed=true]{background:var(--vert);color:#0B0D0B}
 .splits{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;background:var(--trait-n);border:1px solid var(--trait-n);border-radius:6px;overflow:hidden;list-style:none;padding:0}
@@ -202,16 +203,54 @@ h1 .v{color:var(--vert)}
 .avant-apres b{font-size:34px;font-weight:600}
 .avant-apres .fl{height:2px;background:linear-gradient(90deg,#4A524C,var(--vert));position:relative}
 .avant-apres .fl::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--vert);border-right:0}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pause{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid #3A413C;background:rgba(11,13,11,.7);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .16s var(--ease)}
+.pause:active{transform:scale(.95)}
+.pause svg{width:14px;height:14px}
+@media (prefers-reduced-motion:reduce){.chrono b{visibility:hidden}}
+@media (min-width:1021px){.fixe{right:18px;bottom:18px}.fixe .bt-vert{width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;font-size:0;gap:0}.fixe .bt-vert svg{width:24px;height:24px}}
+/* cours du samedi */
+.cours{background:var(--parpaing-2)}
+.cours .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+.cours h2{max-width:11ch}
+.mot{margin-top:28px;font:700 clamp(24px,2.2vw,30px)/1.15 var(--titre);color:var(--encre);max-width:24ch}
+.mot cite{display:block;margin-top:10px;font:500 14px/1.3 var(--corps);font-style:normal;color:var(--doux)}
+.cours-txt>p{margin-top:20px;font-size:18px;color:#2C302B;max-width:46ch}
+.horaires{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:30px 0 30px;border-top:1.5px solid var(--encre)}
+.horaires div{padding:18px 18px 0 0}
+.horaires div+div{padding-left:22px;border-left:1px solid var(--trait)}
+.horaires dt{font:800 60px/.9 var(--titre);color:var(--encre)}
+.horaires dd{margin:10px 0 0;font-size:15px;color:var(--doux);line-height:1.4}
+.horaires dd b{display:block;color:var(--encre);font-size:16.5px}
+.cours-photos{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto auto;gap:12px}
+.cours-photos figure{border-radius:6px;overflow:hidden;background:#c9ccc5}
+.cours-photos img{width:100%;height:100%;object-fit:cover;display:block}
+.cours-photos .c1{grid-row:span 2;aspect-ratio:4/5}
+.cours-photos .c1 img{object-position:42% 50%}
+.cours-photos .c2,.cours-photos .c3{aspect-ratio:4/3}
+.cours-photos .legende{grid-column:1/-1;font-size:14.5px;color:var(--doux);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.cours-photos .legende b{font:600 13px/1 var(--mono);color:var(--vert-texte);text-transform:uppercase;letter-spacing:.04em}
+
+/* palmares */
+.palmares{padding:104px 0;border-top:1px solid var(--trait-n)}
+.pal-tete{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:end;margin-bottom:44px}
+.pal-tete h2{max-width:14ch;color:#fff}
+.pal-tete p{color:var(--doux-n);font-size:18px;max-width:44ch}
+.pal-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pal-grille figure{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:3/4;background:#1d211e}
+.pal-grille img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+@media (hover:hover) and (pointer:fine){.pal-grille figure:hover img{transform:scale(1.03)}}
+.pal-grille figcaption{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;background:rgba(11,13,11,.9);border:1px solid #3A413C;border-radius:6px;padding:10px 14px}
+.pal-grille figcaption b{font:800 22px/1 var(--titre);text-transform:uppercase;color:#fff}
+.pal-grille figcaption span{font:600 13px/1.2 var(--mono);color:var(--vert)}
+.avis-grille{grid-template-columns:1.2fr 1fr}
+.faq{padding-bottom:140px}
 .chronos{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 36px;margin-top:28px}
 .chronos dt{font-size:13.5px;color:var(--doux)}
 .chronos dd{white-space:nowrap;margin:4px 0 0;font:600 28px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--encre);letter-spacing:-.02em}
 .signature span a{color:var(--vert-texte);text-decoration:none;font-weight:600}
-.avis-grille{grid-template-columns:1.25fr 1fr .85fr}
 .av.grand{grid-row:auto}
-.av.photo{padding:0;overflow:hidden;position:relative;gap:0;background:var(--nuit);min-height:420px}
-.av.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.av.photo figcaption{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(11,13,11,.9);border:1px solid #3A413C;border-radius:6px;padding:12px 16px;color:var(--doux-n);font-size:13.5px;line-height:1.35}
-.av.photo figcaption b{display:block;font:600 15px/1.2 var(--mono);color:var(--vert);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
 .av:not(.grand):not(.photo){justify-content:space-between}
 .av:not(.grand):not(.photo) blockquote{font-size:21px;line-height:1.5}
 .salle-note{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:20px;padding:22px 28px;border:1.5px solid var(--encre);border-radius:8px}
@@ -274,7 +313,8 @@ details p{padding:0 0 26px;color:#2C302B;max-width:62ch}
 .pied .w{padding-top:64px;padding-bottom:110px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:48px}
 .pied .marque{color:#fff;margin-bottom:16px}
 .pied h4{font:700 14px/1 var(--corps);color:#fff;margin-bottom:14px}
-.pied ul{list-style:none;padding:0;display:grid;gap:8px}
+.pied ul{list-style:none;padding:0;display:grid;gap:0}
+.pied li a{display:inline-block;padding:11px 0}
 .pied a{text-decoration:none}.pied a:hover{color:#fff}
 .zones{grid-column:1/-1;border-top:1px solid var(--trait-n);padding-top:24px;font-size:14px;line-height:1.7}
 
@@ -285,6 +325,8 @@ details p{padding:0 0 26px;color:#2C302B;max-width:62ch}
 .fixe .bt-noir{display:none}
 
 @media (max-width:1020px){
+  .cours .w,.pal-tete{grid-template-columns:1fr;gap:36px}
+  .pal-grille{grid-template-columns:1fr 1fr}
   .nav{display:none}
   .heros .w,.coach .w,.bilan .w,.faq .w,.intro{grid-template-columns:1fr;gap:36px}
   .splits{grid-template-columns:repeat(4,1fr)}
@@ -298,8 +340,21 @@ details p{padding:0 0 26px;color:#2C302B;max-width:62ch}
   .video{max-width:420px}
 }
 @media (max-width:640px){
+  .mosaique figure:first-child img{object-position:50% 70%!important}
+  .phare-photo img{object-position:50% 15%}
+  .mosaique figcaption{white-space:nowrap}
+  .sombre p,.intro p,.cours-txt>p,.coach .txt p{font-size:17px}
+  .pal-tete p{font-size:17px}
+  .palmares{padding:72px 0}
+  .pal-grille{gap:10px}
+  .pal-grille figcaption{left:8px;right:8px;bottom:8px;padding:8px 10px;flex-direction:column;gap:4px}
+  .pal-grille figcaption b{font-size:18px}
+  .pal-grille figcaption span{font-size:11.5px;text-align:left}
+  .horaires dt{font-size:50px}
+  .cours-photos{grid-template-columns:1fr 1fr}
+  .cours-photos .c1{grid-column:1/-1;grid-row:auto;aspect-ratio:16/10}
+  .cours .bt{width:100%;justify-content:center}
   .chronos{grid-template-columns:auto auto;gap:18px 32px}.chronos dd{font-size:25px}
-  .av.photo{min-height:460px}
   body{font-size:16.5px}
   .w{padding:0 18px}
   .barre .w{height:60px}
@@ -308,7 +363,7 @@ details p{padding:0 0 26px;color:#2C302B;max-width:62ch}
   .heros{padding-top:0}
   .heros .w{gap:0;padding:0}
   .portrait{order:-1;aspect-ratio:auto;height:31vh;min-height:230px;max-height:270px;border-radius:0}
-  .portrait img,.portrait video{object-position:66% 55%}
+  .portrait img,.portrait video{object-position:50% 22%}
   .chrono{left:12px;right:auto;bottom:12px;padding:9px 12px}
   .chrono b{font-size:24px}
   .chrono span{display:none}
@@ -323,7 +378,7 @@ details p{padding:0 0 26px;color:#2C302B;max-width:62ch}
   .actions{order:3}
   .course .w{padding-top:48px;padding-bottom:48px}
   .cibles{width:100%;justify-content:space-between}
-  .cibles button{padding:11px 0;flex:1;font-size:14px}
+  .cibles button{padding:14px 0;min-height:44px;flex:1;font-size:14px}
   .splits{grid-template-columns:1fr 1fr}
   .seg{min-height:0;flex-direction:row;align-items:center;padding:13px 14px}
   .seg small{flex:1}
@@ -363,8 +418,8 @@ details p{padding:0 0 26px;color:#2C302B;max-width:62ch}
 
 <header class="barre"><div class="w">
   <a class="marque" href="#haut"><img src="assets/logo-symbole.png" alt="" width="42" height="30">Adrien Coaching</a>
-  <nav class="nav" aria-label="Sections"><a href="#course">HYROX</a><a href="#offres">Offres et prix</a><a href="#coach">Ton coach</a><a href="#salle">La salle</a><a href="#faq">Questions</a></nav>
-  <a class="bt bt-vert" href="https://wa.me/?text=Salut%20Adrien%2C%20je%20viens%20de%20ton%20site." data-wa><svg><use href="#i-wa"/></svg>WhatsApp</a>
+  <nav class="nav" aria-label="Sections"><a href="#course">HYROX</a><a href="#offres">Offres et prix</a><a href="#cours">Cours du samedi</a><a href="#coach">Ton coach</a><a href="#salle">La salle</a><a href="#faq">Questions</a></nav>
+  <a class="bt bt-vert" href="https://wa.me/?text=Salut%20Adrien%2C%20je%20viens%20de%20ton%20site." data-wa aria-label="Écrire à Adrien sur WhatsApp"><svg><use href="#i-wa"/></svg>WhatsApp</a>
 </div></header>
 
 <main id="haut">
@@ -379,7 +434,8 @@ details p{padding:0 0 26px;color:#2C302B;max-width:62ch}
     <p class="rassure"><span>Bilan de 30 min, sans engagement</span><span>Coaching dès 160 € / 4 semaines</span><span>Débutants bienvenus</span></p>
   </div>
   <figure class="portrait">
-    <video id="boucle" src="assets/heros-boucle.mp4" poster="assets/heros-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Adrien en séance avec ses clients à NCIS Fitness : chrono, rameur, wall balls, SkiErg, câble, sled" width="540" height="698"></video>
+    <video id="boucle" src="assets/heros-cours.mp4" poster="assets/heros-cours-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Adrien pendant son cours HYROX du samedi à NCIS Fitness : rameur, corde, wall balls, fentes" width="540" height="698"></video>
+    <button class="pause" type="button" id="pause" aria-label="Mettre la vidéo en pause"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2h3v12H4zM9 2h3v12H9z"/></svg></button>
     <figcaption class="chrono"><b id="tic" aria-hidden="true">00:00.0</b><span>NCIS Fitness<br>Erquelinnes</span></figcaption>
   </figure>
 </div></section>
@@ -392,7 +448,7 @@ details p{padding:0 0 26px;color:#2C302B;max-width:62ch}
       <button type="button" aria-pressed="false" data-t="6300">1 h 45</button><button type="button" aria-pressed="true" data-t="5400">1 h 30</button><button type="button" aria-pressed="false" data-t="4500">1 h 15</button><button type="button" aria-pressed="false" data-t="3900">1 h 05</button>
     </div>
   </div>
-  <ol class="splits" id="splits" aria-live="polite"></ol>
+  <ol class="splits" id="splits"></ol><p class="sr" id="annonce" aria-live="polite"></p>
   <div class="course-pied">
     <p>Transitions comprises (<span class="chiffre" id="rox">6:50</span>). Prochaine course en Belgique : <strong>Mechelen, du 3 au 7 mars 2027</strong>. Pour <strong>Paris, du 8 au 12 avril</strong>, le plan de 12 semaines démarre au plus tard le 14 janvier.</p>
     <a class="bt bt-vert" id="wa-objectif" href="#" data-wa><svg><use href="#i-wa"/></svg>Envoyer mon objectif à Adrien</a>
@@ -442,14 +498,33 @@ details p{padding:0 0 26px;color:#2C302B;max-width:62ch}
         <h3 style="font-weight:800;font-size:38px;line-height:.95">Programmes en autonomie</h3>
         <p class="pour" style="color:var(--doux);margin-top:10px">Perte de poids ou prise de masse, prêts à suivre.</p>
         <p class="prix barre-prix">15 €<s>30 €</s><small>4 semaines · prix de lancement sur ton premier achat (12 semaines : 65 € au lieu de 80 €)</small></p>
-        <a class="bt bt-noir" href="#bilan" data-objectif="Programme en autonomie">Choisir mon programme</a>
+        <a class="bt bt-noir" href="https://wa.me/?text=Salut%20Adrien%2C%20je%20voudrais%20un%20programme%20en%20autonomie%20(perte%20de%20poids%20ou%20prise%20de%20masse)." data-wa><svg><use href="#i-wa"/></svg>Choisir mon programme</a>
         <ul class="coche"><li><svg><use href="#i-ok"/></svg>De 2 à 5 séances par semaine</li><li><svg><use href="#i-ok"/></svg>Vidéos de démonstration</li><li><svg><use href="#i-ok"/></svg>Tu reprends là où tu t'étais arrêté</li></ul>
       </article>
     </div>
   </div>
 </div></section>
 
-<section class="clair bloc coach" id="coach" aria-labelledby="t-coach" style="padding-top:0"><div class="w">
+<section class="cours bloc" id="cours" aria-labelledby="t-cours"><div class="w">
+  <div class="cours-txt">
+    <h2 id="t-cours">Le samedi, on s'entraîne ensemble</h2>
+    <blockquote class="mot">« Après 4 HYROX, mon nouveau défi, c'est de transmettre mon expérience. »<cite>Adrien, en lançant les cours</cite></blockquote>
+    <p>Que tu veuilles performer ou juste découvrir la discipline : chaque station d'HYROX, ta technique et ton cardio, en groupe, dans une ambiance familiale.</p>
+    <dl class="horaires">
+      <div><dt>9 h</dt><dd><b>Débutants</b>Découvrir les 8 stations, à ton rythme</dd></div>
+      <div><dt>13 h</dt><dd><b>Avancés</b>Pour ceux qui veulent vraiment évoluer</dd></div>
+    </dl>
+    <a class="bt bt-vert" href="https://wa.me/?text=Salut%20Adrien%2C%20je%20voudrais%20une%20place%20au%20cours%20HYROX%20de%20samedi." data-wa><svg><use href="#i-wa"/></svg>Réserver ma place samedi</a>
+  </div>
+  <div class="cours-photos">
+    <figure class="c1"><img src="assets/ncis-hyrox-7.webp" alt="Burpees devant le public au NCIS HYROX 2026" loading="lazy" width="720" height="405"></figure>
+    <figure class="c2"><img src="assets/ncis-hyrox-2.webp" alt="Supporters avec une pancarte « Allez les Cattox »" loading="lazy" width="720" height="405"></figure>
+    <figure class="c3"><img src="assets/ncis-hyrox-6.webp" alt="Sled dans la salle pendant le NCIS HYROX 2026" loading="lazy" width="720" height="405"></figure>
+    <p class="legende"><b>NCIS HYROX 2026</b>En juillet, la première course organisée à la salle. La prochaine arrive.</p>
+  </div>
+</div></section>
+
+<section class="clair bloc coach" id="coach" aria-labelledby="t-coach"><div class="w">
   <div class="video" id="video">
     <img src="assets/adrien-parle.webp" alt="Adrien se présente dans la salle NCIS Fitness" loading="lazy" width="720" height="930">
     <button class="lire" type="button" id="lire"><i><svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 1.5v13l11-6.5z"/></svg></i><span>Adrien en 38 secondes<small>Le coaching en salle et à distance</small></span></button>
@@ -463,21 +538,27 @@ details p{padding:0 0 26px;color:#2C302B;max-width:62ch}
   </div>
 </div></section>
 
+<section class="palmares sombre" id="palmares" aria-labelledby="t-palmares"><div class="w">
+  <div class="pal-tete"><h2 id="t-palmares">Quatre HYROX officiels. Je sais ce qui t'attend.</h2><p>Le sled au cinquième kilomètre, les fentes quand les jambes brûlent, les wall balls pour finir : je les ai courus avant de te les faire travailler.</p></div>
+  <div class="pal-grille">
+    <figure><img src="assets/course-gand-corde.webp" alt="Adrien au sled pull, HYROX Gand" loading="lazy" width="720" height="960"><figcaption><b>Gand</b><span>Duo · 1:17:01</span></figcaption></figure>
+    <figure><img src="assets/hyrox-bordeaux.webp" alt="Adrien à l'arrivée de HYROX Bordeaux, chrono 1:14:58" loading="lazy" width="644" height="790" style="object-position:50% 20%"><figcaption><b>Bordeaux</b><span>Solo open · 1:14:58</span></figcaption></figure>
+    <figure><img src="assets/course-mechelen.webp" alt="Adrien à l'arrivée de HYROX Mechelen, en duo" loading="lazy" width="540" height="720"><figcaption><b>Mechelen</b><span>Duo · 1:10:19</span></figcaption></figure>
+    <figure><img src="assets/course-paris.webp" alt="Le Grand Palais à Paris, jour de HYROX" loading="lazy" width="900" height="1200"><figcaption><b>Paris</b><span>Grand Palais · 2026</span></figcaption></figure>
+  </div>
+</div></section>
+
 <section class="avis bloc" id="avis" aria-labelledby="t-avis"><div class="w">
-  <div class="intro"><h2 id="t-avis">Ce qu'ils lui écrivent</h2><p>Remise en forme ou ligne d'arrivée HYROX : leurs mots, tels qu'ils les ont envoyés à Adrien.</p></div>
+  <div class="intro"><h2 id="t-avis">Ce qu'ils lui écrivent</h2><p>Prise de masse ou ligne d'arrivée HYROX : les messages qu'ils lui ont envoyés.</p></div>
   <div class="avis-grille">
     <figure class="av grand">
-      <blockquote>« Plus le temps avance, plus je deviens le guerrier que j'ai toujours voulu être. Merci le sport et merci coach. »</blockquote>
+      <blockquote>« Plus le temps avance et plus je deviens le guerrier que j'ai toujours voulu être. Merci le sport et merci coach. »</blockquote>
       <div class="avant-apres"><div><span>Prise de masse</span><b>+12 kg</b></div><div class="fl"></div><div><span>Durée</span><b>5 mois</b></div></div>
-      <figcaption class="qui"><span><b>Thomas</b>, suivi en salle</span><span class="res">+12 kg</span></figcaption>
+      <figcaption class="qui"><span><b>Thomas</b>, client d'Adrien</span><span class="res">+12 kg</span></figcaption>
     </figure>
     <figure class="av">
-      <blockquote>« Juste pour te remercier : si j'ai su faire l'HYROX hier, c'est grâce à tes séances ! Ça m'a semblé facile, parce que les jambes sont restées fortes avec ton programme. »</blockquote>
+      <blockquote>« Juste pour te remercier car je suis sûre que si j'ai su faire l'hyrox hier, c'est grâce à tes séances ! Ça m'a semblé easy sans entraînement spécifique, parce que les jambes sont restées fortes avec ton programme. »</blockquote>
       <figcaption class="qui"><span><b>Une cliente</b>, le lendemain de sa course</span><span class="res">HYROX</span></figcaption>
-    </figure>
-    <figure class="av photo">
-      <img src="assets/hyrox-bordeaux.webp" alt="Adrien à l'arrivée de HYROX Bordeaux, chrono 1:14:58" loading="lazy" width="644" height="790">
-      <figcaption><b>Solo open</b>Adrien à l'arrivée de HYROX Bordeaux</figcaption>
     </figure>
   </div>
   <div class="salle-note"><p><b class="chiffre">4,8 / 5</b>sur 58 avis pour NCIS Fitness : « un personnel toujours disponible, motivant, bienveillant et à l'écoute ».</p><a class="bt bt-noir" href="#bilan">Réserver mon bilan offert</a></div>
@@ -486,15 +567,15 @@ details p{padding:0 0 26px;color:#2C302B;max-width:62ch}
 <section class="salle bloc" id="salle" aria-labelledby="t-salle"><div class="w">
   <div class="intro"><h2 id="t-salle">Les 8 stations, dans une seule salle</h2><p>NCIS Fitness, à Erquelinnes : rameurs, SkiErg, sled, wall balls et une piste pour courir entre deux stations. Tout ce qu'il faut pour t'entraîner comme le jour de la course.</p></div>
   <div class="mosaique">
-    <figure><img src="assets/chrono.webp" alt="Adrien chronomètre une cliente pendant sa séance" loading="lazy" style="object-position:50% 45%"><figcaption>Séance chronométrée</figcaption></figure>
-    <figure><img src="assets/rameur.webp" alt="Une cliente au rameur Concept2" loading="lazy" style="object-position:50% 60%"><figcaption>Rameur · station 5</figcaption></figure>
-    <figure><img src="assets/wallball.webp" alt="Wall balls à NCIS Fitness" loading="lazy" style="object-position:30% 55%"><figcaption>Wall balls · station 8</figcaption></figure>
-    <figure><img src="assets/sled.webp" alt="Adrien suit une cliente au sled" loading="lazy" style="object-position:50% 60%"><figcaption>Sled · stations 2 et 3</figcaption></figure>
+    <figure><img src="assets/salle-rameur-coach.webp" alt="Adrien corrige un client au rameur pendant le cours HYROX" loading="lazy" width="720" height="960" style="object-position:50% 30%"><figcaption>Rameur · 5</figcaption></figure>
+    <figure><img src="assets/salle-sled.webp" alt="Sled push à NCIS Fitness" loading="lazy" width="720" height="560" style="object-position:50% 40%"><figcaption>Sled · 2 et 3</figcaption></figure>
+    <figure><img src="assets/salle-wallball.webp" alt="Wall ball contre le mur extérieur de la salle" loading="lazy" width="720" height="560" style="object-position:50% 35%"><figcaption>Wall balls · 8</figcaption></figure>
+    <figure><img src="assets/salle-fentes.webp" alt="Adrien suit un client aux fentes" loading="lazy" width="720" height="560" style="object-position:50% 45%"><figcaption>Fentes · 7</figcaption></figure>
     <figure><img src="assets/bilan.webp" alt="Bilan de forme au bureau de la salle" loading="lazy" style="object-position:60% 50%"><figcaption>Le bilan, au calme</figcaption></figure>
   </div>
   <div class="infos">
     <div><h3>Adresse</h3><p>NCIS Fitness<br>Espace Européen d'Entreprises 17a<br>6560 Erquelinnes</p><p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=NCIS+Fitness+Erquelinnes">Itinéraire Google Maps</a></p></div>
-    <div><h3>Horaires de la salle</h3><p>Lundi au vendredi : 9 h à 22 h<br>Samedi et dimanche : le matin<br>Séances avec Adrien sur rendez-vous</p></div>
+    <div><h3>Horaires de la salle</h3><p>Lundi au vendredi : 9 h à 22 h<br>Samedi : cours HYROX à 9 h et 13 h<br>Séances avec Adrien sur rendez-vous</p></div>
     <div><h3>Pour venir</h3><p>5 minutes de Jeumont, 20 minutes de Maubeuge, 25 minutes de Thuin et de Beaumont. Parking devant la salle.</p></div>
   </div>
 </div></section>
@@ -509,8 +590,8 @@ details p{padding:0 0 26px;color:#2C302B;max-width:62ch}
     </div>
   </div>
   <form id="form-bilan" novalidate>
-    <div><label for="prenom">Ton prénom</label><input type="text" id="prenom" name="prenom" autocomplete="given-name" placeholder="Ex. Julie"><p class="erreur" id="e-prenom"></p></div>
-    <div><label for="tel">Ton numéro de téléphone</label><input type="tel" id="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="04xx xx xx xx"><p class="erreur" id="e-tel"></p></div>
+    <div><label for="prenom">Ton prénom</label><input type="text" id="prenom" aria-describedby="e-prenom" name="prenom" autocomplete="given-name" placeholder="Ex. Julie"><p class="erreur" id="e-prenom"></p></div>
+    <div><label for="tel">Ton numéro de téléphone</label><input type="tel" id="tel" aria-describedby="e-tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="04xx xx xx xx"><p class="erreur" id="e-tel"></p></div>
     <fieldset><legend class="leg">Ton objectif</legend><div class="puces">
       <input type="radio" name="obj" id="o1" value="Préparer un HYROX" checked><label for="o1">Préparer un HYROX</label>
       <input type="radio" name="obj" id="o2" value="Perdre du poids"><label for="o2">Perdre du poids</label>
@@ -522,8 +603,8 @@ details p{padding:0 0 26px;color:#2C302B;max-width:62ch}
       <input type="radio" name="moment" id="m3" value="soir" checked><label for="m3">Soir</label>
       <input type="radio" name="moment" id="m4" value="week-end"><label for="m4">Week-end</label></div></fieldset>
     <button class="bt bt-vert" type="submit" id="envoyer">Réserver mon bilan offert</button>
-    <p class="mentions">Adrien te rappelle pour fixer le jour. Ton numéro ne sert qu'à ça.</p>
-    <div class="merci" role="status"><h3>C'est noté<span id="merci-nom"></span>.</h3><p>Adrien te rappelle dans les 24 heures pour fixer ton bilan. Une question d'ici là ? Écris-lui sur WhatsApp.</p></div>
+    <p class="mentions">Le bouton ouvre WhatsApp avec ta demande déjà écrite, il te reste à l'envoyer. Ton numéro ne sert qu'à fixer le bilan.</p>
+    <div class="merci" role="status"><h3>C'est noté<span id="merci-nom"></span>.</h3><p>Ta demande est écrite dans WhatsApp : appuie sur Envoyer. Adrien te répond pour fixer le jour de ton bilan. WhatsApp ne s'est pas ouvert ? <a href="https://wa.me/?text=Salut%20Adrien%2C%20je%20voudrais%20r%C3%A9server%20mon%20bilan%20offert." data-wa>Écris-lui ici</a>.</p></div>
   </form>
 </div></section>
 
@@ -532,11 +613,11 @@ details p{padding:0 0 26px;color:#2C302B;max-width:62ch}
   <div>
     <details open><summary>Je n'ai jamais fait de HYROX. C'est pour moi ?<i><svg><use href="#i-plus"/></svg></i></summary><p>Oui. La plupart de mes athlètes HYROX partent de zéro. On commence par ton niveau du jour, on fixe une course réaliste, et chaque semaine te rapproche de la ligne d'arrivée. Si tu veux juste te remettre en forme, la même méthode marche sans course au bout.</p></details>
     <details><summary>Tu donnes des cours HYROX en groupe ?<i><svg><use href="#i-plus"/></svg></i></summary><p>Oui, tous les samedis à NCIS Fitness : débutants à 9 h, avancés à 13 h. Écris-moi sur WhatsApp pour réserver ta place.</p></details>
-    <details><summary>Je peux venir à deux ?<i><svg><use href="#i-plus"/></svg></i></summary><p>Oui, c'est le coaching duo : même suivi sur mesure, tarif partagé, presque deux fois moins cher par personne. Entre amis, en couple ou en famille.</p></details>
+    <details><summary>Je peux venir à deux ?<i><svg><use href="#i-plus"/></svg></i></summary><p>Oui, c'est le coaching duo : même suivi sur mesure, à deux, et le prix se partage (presque deux fois moins cher par personne). Entre amis, en couple ou en famille : écris-moi pour le tarif à deux.</p></details>
     <details><summary>Dois-je être membre de NCIS Fitness ?<i><svg><use href="#i-plus"/></svg></i></summary><p>Pour le coaching en salle, oui, et tu as 10 € de réduction par mois sur ton abonnement. Pour le programme personnalisé, le plan HYROX à distance ou les programmes en autonomie, non : tu t'entraînes dans la salle de ton choix.</p></details>
     <details><summary>Comment se passe le bilan ?<i><svg><use href="#i-plus"/></svg></i></summary><p>30 minutes à la salle, ou par téléphone ou visio si tu habites loin. On parle de ton objectif, de ton niveau, de tes disponibilités et du matériel de ta salle. À NCIS, on ajoute le Body Scan.</p></details>
     <details><summary>J'habite en France, à Jeumont ou Maubeuge. Je peux venir ?<i><svg><use href="#i-plus"/></svg></i></summary><p>Bien sûr. La salle est à 5 minutes de la frontière, et une bonne partie des membres vient de Jeumont et de Maubeuge.</p></details>
-    <details><summary>Quand commencent mes 4 semaines ?<i><svg><use href="#i-plus"/></svg></i></summary><p>Le jour où ton programme est disponible dans ton espace. Pendant que je le prépare, aucun jour ne s'écoule.</p></details>
+    <details><summary>Quand commencent mes 4 semaines ?<i><svg><use href="#i-plus"/></svg></i></summary><p>Le jour où je t'envoie ton programme. Pendant que je le prépare, aucun jour ne s'écoule.</p></details>
     <details><summary>Comment je paie ?<i><svg><use href="#i-plus"/></svg></i></summary><p>Le coaching en salle se règle après le bilan, sur place. Les programmes à distance se paient en une fois, sans renouvellement automatique : tu reprends quand tu veux.</p></details>
   </div>
 </div></section>
@@ -545,13 +626,13 @@ details p{padding:0 0 26px;color:#2C302B;max-width:62ch}
 <footer class="pied"><div class="w">
   <div><a class="marque" href="#haut"><img src="assets/logo-symbole.png" alt="" width="42" height="30">Adrien Coaching</a><p>Coach sportif diplômé Personal Trainer et préparation HYROX à NCIS Fitness, Erquelinnes. Programmes personnalisés et en autonomie, dans la salle de ton choix.</p></div>
   <div><h4>Coaching</h4><ul><li><a href="#course">Préparation HYROX</a></li><li><a href="#offres">Coaching en salle</a></li><li><a href="#offres">Programme personnalisé</a></li><li><a href="#offres">Programmes en autonomie</a></li></ul></div>
-  <div><h4>Contact</h4><ul><li><a href="https://wa.me/?text=Salut%20Adrien" data-wa>WhatsApp</a></li><li><a href="https://www.instagram.com/adrien_coaching_/" rel="noopener" target="_blank">Instagram</a></li><li><a href="tel:+32498792768">0498 79 27 68</a></li><li><a href="#bilan">Réserver un bilan</a></li><li><a href="#">Espace client</a></li><li><a href="#">Mentions légales et CGV</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li><a href="https://wa.me/?text=Salut%20Adrien" data-wa>WhatsApp</a></li><li><a href="https://www.instagram.com/adrien_coaching_/" rel="noopener" target="_blank">Instagram</a></li><li><a href="tel:+32498792768">0498 79 27 68</a></li><li><a href="#bilan">Réserver un bilan</a></li></ul></div>
   <p class="zones">Coach sportif à Erquelinnes, Merbes-le-Château, Lobbes, Thuin, Binche, Beaumont, Jeumont et Maubeuge. Préparation HYROX pour Mechelen, Paris, Amsterdam et Rotterdam. © 2026 Adrien Coaching.</p>
 </div></footer>
 
 <div class="fixe cache" id="fixe">
   <a class="bt bt-noir" href="#bilan">Bilan offert</a>
-  <a class="bt bt-vert" href="https://wa.me/?text=Salut%20Adrien%2C%20je%20viens%20de%20ton%20site." data-wa><svg><use href="#i-wa"/></svg>WhatsApp</a>
+  <a class="bt bt-vert" href="https://wa.me/?text=Salut%20Adrien%2C%20je%20viens%20de%20ton%20site." data-wa aria-label="Écrire à Adrien sur WhatsApp"><svg><use href="#i-wa"/></svg>WhatsApp</a>
 </div>
 
 <script>
@@ -576,6 +657,7 @@ function cible(t, anime) {
     document.getElementById("rox").textContent = mmss(v * .076);
     if (k < 1) requestAnimationFrame(pas);
   })(t0);
+  document.getElementById("annonce").textContent = `Objectif ${libelle(t)} : environ ${mmss(t*.076)} de transitions, le détail km par km est affiché.`;
   document.getElementById("wa-objectif").href = wa(`Salut Adrien, je vise ${libelle(t)} sur mon HYROX. On en parle à mon bilan ?`);
 }
 const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -588,14 +670,19 @@ cible(5400, false);
 // Boucle du héros : arrêtée si l'utilisateur réduit les animations
 if (reduit) { const v = document.getElementById("boucle"); v.removeAttribute("autoplay"); v.pause(); }
 
+const vb = document.getElementById("boucle"), pb = document.getElementById("pause");
+const majPause = () => { pb.setAttribute("aria-label", vb.paused ? "Lire la vidéo" : "Mettre la vidéo en pause"); pb.innerHTML = vb.paused ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5v11l9-5.5z"/></svg>' : '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2h3v12H4zM9 2h3v12H9z"/></svg>'; };
+pb.addEventListener("click", () => { vb.paused ? vb.play() : vb.pause(); majPause(); }); vb.addEventListener("play", majPause); vb.addEventListener("pause", majPause); majPause();
+
 // Chrono du héros
 const tic = document.getElementById("tic"), d0 = performance.now();
 if (!reduit) (function r() { const s = (performance.now() - d0) / 1000; tic.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + (s % 60).toFixed(1).padStart(4, "0"); requestAnimationFrame(r); })();
 
 // Barre fixe : visible une fois les boutons du héros dépassés
-const fixe = document.getElementById("fixe");
-new IntersectionObserver(([e]) => fixe.classList.toggle("cache", e.isIntersecting || e.boundingClientRect.top > 0)).observe(document.getElementById("actions-heros"));
-new IntersectionObserver(([e]) => { if (e.isIntersecting) fixe.classList.add("cache"); }, { threshold: .25 }).observe(document.getElementById("bilan"));
+const fixe = document.getElementById("fixe"), vus = new Map();
+const majFixe = () => fixe.classList.toggle("cache", [...vus.values()].some(Boolean));
+const obs = new IntersectionObserver(es => { es.forEach(e => vus.set(e.target.id, e.target.id === "actions-heros" ? (e.isIntersecting || e.boundingClientRect.top > 0) : e.isIntersecting)); majFixe(); }, { threshold: [0, .25] });
+["actions-heros", "bilan"].forEach(id => obs.observe(document.getElementById(id)));
 
 // Vidéo de présentation
 document.getElementById("lire").addEventListener("click", () => {
@@ -609,8 +696,10 @@ document.querySelectorAll("[data-objectif]").forEach(a => a.addEventListener("cl
   if (/HYROX/.test(a.dataset.objectif)) document.getElementById("o1").checked = true;
 }));
 
-// Formulaire du bilan (maquette : rien n'est envoyé)
+// Formulaire du bilan : la demande part sur WhatsApp, déjà écrite (pas de serveur)
 const f = document.getElementById("form-bilan");
+const nettoie = el => el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") { el.setAttribute("aria-invalid", "false"); document.getElementById("e-" + el.id).textContent = ""; } });
+nettoie(f.prenom); nettoie(f.tel);
 f.addEventListener("submit", e => {
   e.preventDefault();
   const p = f.prenom, t = f.tel; let ok = true;
@@ -618,8 +707,12 @@ f.addEventListener("submit", e => {
   err(p, "e-prenom", p.value.trim() ? "" : "Ton prénom, pour qu'Adrien sache qui rappeler.");
   err(t, "e-tel", t.value.replace(/\D/g, "").length >= 9 ? "" : "Il manque des chiffres : un numéro belge ou français, ex. 0470 12 34 56.");
   if (!ok) { f.querySelector("[aria-invalid=true]").focus(); return; }
-  const bt = document.getElementById("envoyer"); bt.setAttribute("aria-busy", "true"); bt.textContent = "Envoi en cours…";
-  setTimeout(() => { document.getElementById("merci-nom").textContent = ", " + p.value.trim(); f.classList.add("envoye"); }, 700);
+  const obj = (f.querySelector("[name=obj]:checked") || {}).value || "", quand = (f.querySelector("[name=moment]:checked") || {}).value || "";
+  const msg = `Salut Adrien, je voudrais réserver mon bilan offert.\nPrénom : ${p.value.trim()}\nTéléphone : ${t.value.trim()}\nObjectif : ${obj}\nQuand ça m'arrange : ${quand}`;
+  const url = WA ? wa(msg) : "https://wa.me/?text=" + encodeURIComponent(msg);
+  const w = window.open(url, "_blank"); if (w) w.opener = null; else location.href = url;
+  document.getElementById("merci-nom").textContent = ", " + p.value.trim(); f.classList.add("envoye");
+  const h = f.querySelector(".merci h3"); h.tabIndex = -1; h.focus();
 });
 </script>
 </body>
